@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub Random Repository Finder</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fab fa-github"></i> GitHub Repository Finder</h1>
+            <p class="subtitle">Encuentra repositorios aleatorios de GitHub por lenguaje de programación</p>
+        </header>
+
+        <main>
+            <div class="search-section">
+                <div class="language-selector">
+                    <label for="language-select">Selecciona un lenguaje de programación:</label>
+                    <div class="select-wrapper">
+                        <select id="language-select">
+                            <option value="">Por favor selecciona un lenguaje</option>
+                            <!-- Las opciones se llenarán con JavaScript -->
+                        </select>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+                
+                <div class="action-buttons">
+                    <button id="search-btn" class="btn btn-primary" disabled>
+                        <i class="fas fa-search"></i> Buscar Repositorio Aleatorio
+                    </button>
+                    <button id="refresh-btn" class="btn btn-secondary" disabled>
+                        <i class="fas fa-sync-alt"></i> Otro Repositorio
+                    </button>
+                </div>
+            </div>
+
+            <div class="result-container">
+                <!-- Estado inicial -->
+                <div id="empty-state" class="state-card">
+                    <div class="state-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h2>Selecciona un lenguaje</h2>
+                    <p>Elige un lenguaje de programación de la lista para buscar un repositorio aleatorio.</p>
+                </div>
+
+                <!-- Estado de carga -->
+                <div id="loading-state" class="state-card hidden">
+                    <div class="spinner"></div>
+                    <h2>Cargando, por favor espera...</h2>
+                    <p>Buscando repositorios en GitHub...</p>
+                </div>
+
+                <!-- Estado de error -->
+                <div id="error-state" class="state-card hidden">
+                    <div class="state-icon error">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <h2>Error al cargar repositorios</h2>
+                    <p id="error-message">No se pudieron cargar los repositorios. Intenta nuevamente.</p>
+                    <button id="retry-btn" class="btn btn-primary">
+                        <i class="fas fa-redo"></i> Reintentar
+                    </button>
+                </div>
+
+                <!-- Resultado del repositorio -->
+                <div id="result-state" class="hidden">
+                    <div class="repository-card">
+                        <div class="repo-header">
+                            <div class="repo-icon">
+                                <i class="fas fa-book"></i>
+                            </div>
+                            <div class="repo-title">
+                                <h2 id="repo-name">Nombre del repositorio</h2>
+                                <p id="repo-description">Descripción del repositorio</p>
+                            </div>
+                            <a id="repo-link" href="#" target="_blank" class="repo-link">
+                                <i class="fas fa-external-link-alt"></i>
+                            </a>
+                        </div>
+                        
+                        <div class="repo-details">
+                            <div class="language-tag">
+                                <span class="language-color" id="language-color"></span>
+                                <span id="repo-language">JavaScript</span>
+                            </div>
+                            
+                            <div class="repo-stats">
+                                <div class="stat">
+                                    <i class="fas fa-star"></i>
+                                    <span id="repo-stars">0</span>
+                                    <span class="stat-label">Stars</span>
+                                </div>
+                                <div class="stat">
+                                    <i class="fas fa-code-branch"></i>
+                                    <span id="repo-forks">0</span>
+                                    <span class="stat-label">Forks</span>
+                                </div>
+                                <div class="stat">
+                                    <i class="fas fa-exclamation-circle"></i>
+                                    <span id="repo-issues">0</span>
+                                    <span class="stat-label">Issues</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="repo-footer">
+                            <div class="update-info">
+                                <i class="far fa-clock"></i>
+                                Actualizado <span id="repo-updated">recientemente</span>
+                            </div>
+                            <div class="api-info">
+                                <i class="fas fa-code"></i>
+                                Un repositorio aleatorio encontrado usando GitHub Search API
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="refresh-info">
+                        <p><i class="fas fa-info-circle"></i> Haz clic en "Otro Repositorio" para buscar otro repositorio aleatorio del lenguaje seleccionado.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Proyecto 18: GitHub Random Repository Finder - Usando GitHub API</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
